@@ -2,8 +2,8 @@
 
 A browser-based speech-to-text tool for Joel's calls, recordings and podcasts, live at **s2t.joeleilat.com** (Cloudflare Pages project `call-transcription`, public repo `aaagever/call-transcription`). Upload or record audio, pick a model, get a speaker-labeled transcript (Hebrew and English), export Markdown, TXT or Word. Sibling of `../text-to-speech` (t2s.joeleilat.com).
 
-## Status (2026-10-29)
-- **Live:** Soniox v5 as the default model next to AssemblyAI, the UX fixes, the light/dark redesign, the halo + Illos drop zone, the phone card deck for models, and the key-field autofill fix. Last commit `b4d5ead`, deployed and verified the same day.
+## Status (2026-10-30)
+- **Live:** Soniox v5 as the default model next to AssemblyAI, the UX fixes, the light/dark redesign, the halo + Illos drop zone, the phone card deck for models, the key-field autofill fix, and the drop zone's first-click fix. Last code commit `12056bb`, deployed and checked on the live site on 2026-10-30.
 - **Next:** port the same design to t2s. The full guide is `DESIGN.md` in this folder; the t2s backlog tracks it.
 
 ## Where things live
@@ -24,6 +24,7 @@ Prepend `export PATH="/Users/yoeleilat/.nvm/versions/node/v20.20.0/bin:$PATH"`.
 ## Hard rules and gotchas
 - **Start Vite from this folder.** Tailwind finds classes by scanning from the current directory. Started from elsewhere (for example the engini client folder), it scanned the wrong tree, produced a 727 KB stylesheet and silently dropped half the app's classes. The production build is unaffected.
 - **The API key field must not be `type="password"`.** Password managers treat it as a login and fill in a saved password a moment after it appears; Save would then store the wrong key. It is a text field masked with `-webkit-text-security` (`.masked` in index.css) plus `autoComplete="off"` and the 1Password / LastPass ignore attributes.
+- **Test drop-zone clicks headless, never in the browser pane.** The pane opens real file dialogs on Joel's screen. Use Playwright with a `filechooser` listener and real mouse down and up on a freshly loaded page; `playwright-core` is in the engini homepage checkout (`work/homepage-mvp/app/node_modules`), not this repo. A click test that fires synthetic clicks would have missed the 2026-10-30 bug: the browser never produced a click event. The cause is in `DESIGN.md` section 3.
 - **Keys live in localStorage per address**: `soniox-api-key`, `assemblyai-api-key`. A key saved on localhost does not exist on s2t.joeleilat.com. Other keys: `transcription-model` (last model), `theme` (light / dark / absent = system).
 - **Soniox jobs must be cleaned up.** The client deletes the transcription and the uploaded file after every run (Soniox otherwise keeps them 30 days and caps an account at 2,000 transcriptions).
 - **Joel's Soniox key** for command-line tests is in `~/.soniox_key`; never print it.

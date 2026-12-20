@@ -16,7 +16,11 @@ Prioritized open items. Move finished items to `## Done` with a date. P0 = block
 
 ## Done
 
+### 2026-10-30
+- First clicks on the drop zone fixed: the drawing no longer rebuilds on each render, and the row around Record no longer swallows clicks. Live first-click map went from 64 to 107 of 108 points; the one miss is the Record button by design (`12056bb`). Not tested with the browser window in the background, which a headless browser can't do.
+
 ### 2026-10-29
+- One drop-zone click no longer asks for the picker twice; the Transcribe button no longer lifts on hover (`87792eb`). This did not cure the dropped first click; see 2026-10-30.
 - Soniox v5 added, browser-direct, default model; model picker decides the provider (`785ec93`, `a0a941e`).
 - UX fixes: text direction from the transcript; file shown inside the drop zone; reason under a disabled Transcribe; steps, timer and Soniox upload percent; Save recording and play-back for in-app recordings only (`326c024`).
 - Light/dark redesign with lucide icons, matched to the mockup; waveform animated and full width (`88d0f3d`, `b35c53a`).
